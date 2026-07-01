@@ -819,8 +819,8 @@ func makeBazelCmd(bazel string, args []string, stdout, stderr io.Writer, config 
 }
 
 func execBazel(bazel string, args []string, config config.Config) (int, error) {
-	if runtime.GOOS == "windows" {
-		// syscall.Exec is not supported on windows
+	if runtime.GOOS == "windows" || runtime.GOOS == "jvm" {
+		// syscall.Exec is not supported on windows or the JVM.
 		return runBazel(bazel, args, nil, nil, config)
 	}
 
